@@ -10,6 +10,7 @@ const WorkoutLog = ({ workouts, setWorkouts}) => {
         if(!exercise || !sets || !reps || !weight)
             return;
         const newWorkout = {
+            id: Date.now(),
             exercise,
             sets,
             reps,

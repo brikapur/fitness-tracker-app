@@ -4,7 +4,7 @@ import { Chart as ChartJS, CategoryScale, LinearScale, PointElement, LineElement
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend);
 
 const ProgressChart = ({ workouts }) => {
-    if (!workouts.length) return <p className="text-center text-gray-500">No workout data to display.</p>;
+    if (!workouts || workouts.length === 0) return <p className="text-center text-gray-500">No workout data to display.</p>;
     const dates = [...new Set(workouts.map(w => w.date))];
     const weightsByDate = dates.map((date) => 
       workouts.filter(w => w.date === date).reduce((sum, w) => sum + Number(w.weight),0)

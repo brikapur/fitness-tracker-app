@@ -7,7 +7,7 @@ const WorkoutHistory = ({ workouts}) => {
                 {workouts.map((w) => (
                     <li key={w.id} className="mb-2 border-b pb-2">
                         <p><strong>{w.exercise}</strong> - {w.sets} sets x {w.reps} reps @ {w.weight} lbs on {w.date}</p>
-                        <p className="text-xl text-gray-500">{w.date}</p>              
+                        <p className="text-sm text-gray-500">{w.date}</p>              
                     </li>
                 ))}
             </ul>
