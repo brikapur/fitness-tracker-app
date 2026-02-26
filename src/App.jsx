@@ -8,6 +8,7 @@ import Navbar from "./components/Navbar";
 import Dashboard from "./components/Dashboard";
 import "./index.css";
 import './App.css'
+import { Routes, Route } from "react-router-dom";
 
 function App() {
     
@@ -34,8 +35,22 @@ function App() {
                 setError(err.message);
             }
         };
-        getExercises();
-     [] ;
+        useEffect(() => {
+    const getExercises = async () => {
+        try {
+            const response = await fetch("https://wger.de/api/v2/exercise/?language=2&limit=20");
+            if (!response.ok) {
+                throw new Error("Failed to fetch exercises");
+            }
+            const data = await response.json();
+            setExercise(data.results || []);
+        } catch (err) {
+            setError(err.message);
+        }
+    };
+
+    getExercises();
+}, []);
     return (
         <div className= "min-h-screen bg-green-500 p-6">
             <h1 className="text-3xl font-bold text-center mb-6">Fitness Tracker</h1>
@@ -45,19 +60,31 @@ function App() {
                     </p>
 
                 )}
-
-            <div className="flex flex-col md:flex-row gap-6">
-                <div className="md:w-1/3 bg-white space-y-6">
-                <WorkoutLog workouts={workouts} setWorkouts={setWorkouts} exercises={exercise} />
-                <ExerciseSearch exercises={exercise} />
-                </div>
-                <div className="md:w-2/3 bg-white space-y-6">
-                    <ProgressChart workouts={workouts} />
-                    <WorkoutHistory workouts={workouts} />
-                    </div>
+                <Navbar />
+            <Routes>
+                <Route path="/" element={<Dashboard />} />
+                <Route
+                    path="/workout-log"
+                    element={<WorkoutLog workouts={workouts} setWorkouts={setWorkouts} exercises={exercise} />}
+                />
+            
+                <Route
+                    path="/progress"
+                    element={<ProgressChart workouts={workouts} />}
+                />
+                <Route
+                    path="/history"
+                    element={<WorkoutHistory workouts={workouts} />}
+                />
+                <Route
+                path="/exercise-search"
+                element={<ExerciseSearch exercises={exercise} />}
+                 />
+            </Routes>
+                
 
             </div>
-        </div>
+        
     )
 };
 export default App;
