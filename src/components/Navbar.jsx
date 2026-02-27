@@ -2,7 +2,7 @@ import {Link} from 'react-router-dom';
 
 const Navbar = () => {
     return(
-        <nav className="w-full bg-amber-300 px-6 py-4  text-white bg-no-repeat bg-cover"
+        <nav className="w-full bg-black px-6 py-4  text-white bg-no-repeat bg-cover"
        
         >
             <h1 className="text-3xl text-center font-italic font-bold">Fitness Tracker</h1>

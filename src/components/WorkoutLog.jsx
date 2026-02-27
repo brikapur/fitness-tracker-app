@@ -24,8 +24,14 @@ const WorkoutLog = ({ workouts, setWorkouts}) => {
         setWeight("");
     };
     return(
-        <div className="min-h-screen w-full bg-amber-900 p-6" 
-        
+        <div className="min-h-screen w-full bg-cover bg-no-repeat"
+        style={{
+    backgroundImage: `
+      linear-gradient(to right, rgba(34,197,94,0.8), rgba(16,185,129,0.8)),
+      linear-gradient(to bottom, #0f172a, #111827)
+    `
+        }}
+    
         >
             <h2 className="text-xl font-bold mb-4">Workout Log</h2>
             <select value={exercise} onChange={(e) => setExercise(e.target.value)} className="w-full p-2 border rounded mb-2">
@@ -37,7 +43,7 @@ const WorkoutLog = ({ workouts, setWorkouts}) => {
             <input type="number" placeholder="Sets" value={sets} onChange={(e) => setSets(e.target.value)} className="w-full p-2 border rounded mb-2"/>
             <input type="number" placeholder="Reps" value={reps} onChange={(e) => setReps(e.target.value)} className="w-full p-2 border rounded mb-2"/>
             <input type="number" placeholder="Weight (lbs)" value={weight} onChange={(e) => setWeight(e.target.value)} className="w-full p-2 border rounded mb-2"/>
-            <button onClick={addWorkout} className="bg-blue-500 text-black px-4 py-2 rounded hover:bg-blue-600 w-full">Add Workout</button>
+            <button onClick={addWorkout} className="bg-blue-500 text-black text-3xl px-4 py-2 rounded hover:bg-blue-600 w-full">Add Workout</button>
             </div>
     );
 };

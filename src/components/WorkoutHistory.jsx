@@ -1,5 +1,5 @@
 const WorkoutHistory = ({ workouts}) => {
-    if(!workouts.length) return <p className="text-center text-gray-500">No workouts logged yet.</p>;
+    if(!workouts.length) return <p className="text-center text-5xl text-gray-700">No workouts logged yet.</p>;
     return(
         <div className="min-h-screen w-full"
         style={{
