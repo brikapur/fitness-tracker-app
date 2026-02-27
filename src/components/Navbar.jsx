@@ -2,10 +2,13 @@ import {Link} from 'react-router-dom';
 
 const Navbar = () => {
     return(
-        <nav className="bg-blue-600 p-4 text-white flex justify-between items-center shadow-md">
-            <h1 className="text-3xl font-bold">Fitness Tracker</h1>
+        <nav className="w-full bg-amber-300 px-6 py-4  text-white bg-no-repeat bg-cover"
+       
+        >
+            <h1 className="text-3xl text-center font-italic font-bold">Fitness Tracker</h1>
 
-            <div className="space-x-4">
+            <div className="space-x-4 text-black ">
+                <Link to="/">Home</Link>
                 <Link to="/dashboard">Dashboard</Link>
                 <Link to="/workout-log">WorkoutLog</Link>
                 <Link to="/progress">Progress</Link>

@@ -24,7 +24,9 @@ const WorkoutLog = ({ workouts, setWorkouts}) => {
         setWeight("");
     };
     return(
-        <div className= "bg-white p-4 rounded shadow-md w-full max-w-md mx-auto">
+        <div className="min-h-screen w-full bg-amber-900 p-6" 
+        
+        >
             <h2 className="text-xl font-bold mb-4">Workout Log</h2>
             <select value={exercise} onChange={(e) => setExercise(e.target.value)} className="w-full p-2 border rounded mb-2">
                 <option value="">Select Exercise</option>
@@ -35,7 +37,7 @@ const WorkoutLog = ({ workouts, setWorkouts}) => {
             <input type="number" placeholder="Sets" value={sets} onChange={(e) => setSets(e.target.value)} className="w-full p-2 border rounded mb-2"/>
             <input type="number" placeholder="Reps" value={reps} onChange={(e) => setReps(e.target.value)} className="w-full p-2 border rounded mb-2"/>
             <input type="number" placeholder="Weight (lbs)" value={weight} onChange={(e) => setWeight(e.target.value)} className="w-full p-2 border rounded mb-2"/>
-            <button onClick={addWorkout} className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 w-full">Add Workout</button>
+            <button onClick={addWorkout} className="bg-blue-500 text-black px-4 py-2 rounded hover:bg-blue-600 w-full">Add Workout</button>
             </div>
     );
 };

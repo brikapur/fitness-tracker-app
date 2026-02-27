@@ -1,7 +1,13 @@
 const WorkoutHistory = ({ workouts}) => {
     if(!workouts.length) return <p className="text-center text-gray-500">No workouts logged yet.</p>;
     return(
-        <div className="bg-white p-4 rounded shadow-md w-full max-w-lg mx-auto">
+        <div className="min-h-screen w-full"
+        style={{
+            backgroundImage: 'url("/bg-history.jpg")',
+            backgroundSize: 'cover',
+            backgroundPosition: 'center'
+        }}
+        >
             <h2 className="text-xl font-bold mb-4">Workout History</h2>
             <ul>
                 {workouts.map((w) => (
