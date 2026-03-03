@@ -20,6 +20,11 @@ function App() {
     //exercise state and error handling for API fetch
     const [ exercise, setExercise] = useState([]);
     const[error, setError]= useState("");
+    const clearWorkouts = () => {
+  localStorage.removeItem("workouts");
+  setWorkouts([]);
+};
+
     //fetch exercises on component mount and save workouts to localStorage whenever they change
     useEffect(() => {
         localStorage.setItem("workouts", JSON.stringify(workouts));
@@ -27,17 +32,15 @@ function App() {
 
         useEffect(() => {
     const getExercises = async () => {
-        try {
-            const response = await fetch("https://wger.de/api/v2/exercise/?language=2&limit=20");
-            if (!response.ok) {
-                throw new Error("Failed to fetch exercises");
-            }
-            const data = await response.json();
-            setExercise(data.results);
-        } catch (err) {
-            setError(err.message);
-        }
-    };
+    try {
+      const data = await fetchExercises();
+      setExercise(data);
+      console.log("Exercises loaded:", data);
+    } catch (err) {
+      setError("Failed to fetch exercises");
+      console.error(err);
+    }
+  };
 
     getExercises();
 }, []);
@@ -64,7 +67,7 @@ function App() {
               />
               <Route
                 path="/history"
-                element={<WorkoutHistory workouts={workouts} />}
+                element={<WorkoutHistory workouts={workouts} clearWorkouts={clearWorkouts}/>}
               />
               <Route
                 path="/exercise-search"

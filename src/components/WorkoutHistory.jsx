@@ -1,9 +1,9 @@
-const WorkoutHistory = ({ workouts}) => {
+const WorkoutHistory = ({ workouts, clearWorkouts }) => {
     if(!workouts.length) return <p className="text-center text-5xl text-gray-700">No workouts logged yet.</p>;
     return(
         <div className="min-h-screen w-full"
         style={{
-            backgroundImage: 'url("/bg-history.jpg")',
+            backgroundImage: 'url("/fitlog.png")',
             backgroundSize: 'cover',
             backgroundPosition: 'center'
         }}
@@ -17,7 +17,15 @@ const WorkoutHistory = ({ workouts}) => {
                     </li>
                 ))}
             </ul>
+          <button
+        onClick={clearWorkouts}
+        className="text-black font-bold px-4 py-2 rounded mt-4 bg-red-600"
+      >
+        Clear History
+      </button>
             </div>
+           
+
     );
 };
 export default WorkoutHistory;

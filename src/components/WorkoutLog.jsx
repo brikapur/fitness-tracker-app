@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-const WorkoutLog = ({ workouts, setWorkouts}) => {
+const WorkoutLog = ({ workouts, setWorkouts, exercises = [] }) => {
     const[exercise, setExercise] = useState("");
     const[sets, setSets] = useState("");
     const[reps, setReps] = useState("");
@@ -34,6 +34,7 @@ const WorkoutLog = ({ workouts, setWorkouts}) => {
                 <option value="Squats">Squats</option>
                 <option value="Deadlifts">Deadlifts</option>
             </select>
+           
             <input type="number" placeholder="Sets" value={sets} onChange={(e) => setSets(e.target.value)} className="w-full p-2 border rounded mb-2"/>
             <input type="number" placeholder="Reps" value={reps} onChange={(e) => setReps(e.target.value)} className="w-full p-2 border rounded mb-2"/>
             <input type="number" placeholder="Weight (lbs)" value={weight} onChange={(e) => setWeight(e.target.value)} className="w-full p-2 border rounded mb-2"/>
