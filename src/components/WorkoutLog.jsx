@@ -24,13 +24,7 @@ const WorkoutLog = ({ workouts, setWorkouts}) => {
         setWeight("");
     };
     return(
-        <div className="min-h-screen w-full bg-cover bg-no-repeat"
-        style={{
-    backgroundImage: `
-      linear-gradient(to right, rgba(34,197,94,0.8), rgba(16,185,129,0.8)),
-      linear-gradient(to bottom, #0f172a, #111827)
-    `
-        }}
+        <div className="min-h-screen w-full bg-cover bg-no-repeat bg-sky-300"
     
         >
             <h2 className="text-xl font-bold mb-4">Workout Log</h2>
